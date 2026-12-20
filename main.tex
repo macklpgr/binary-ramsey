@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{
+ pdftitle={Monochromatic cliques from binary pairings},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={AI-generated mathematics and text prepared with OpenAI Codex. No human or peer review. No priority claim.},
+ pdfkeywords={Ramsey theory, binary pairings, tournaments, random matrices},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Monochromatic cliques from binary pairings}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+ {-3ex plus -1ex minus -.2ex}{1.35ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+ {-2.5ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\para}[1]{\par\smallskip\noindent{\color{coal}\bfseries #1.}\enspace}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.055}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Monochromatic cliques\\from binary pairings\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 20 December 2026}\par}
+\endgroup\vspace{10pt}
+
+\noindent\begingroup\small\textbf{Abstract.}
+In Brada\v{c}'s ordered construction each vertex receives a pair of
+binary vectors with dot product one. We allow any tournament to order
+the two cross pairings on each edge and any common randomized rule to
+read them. In dimension $k-1$ the sharp worst-case threshold for a
+monochromatic $K_k$ is $(k/e)2^{(k-1)/2}$, even for rules varying with
+$k$. The proof constructs a distribution on clique labels by factoring
+a singular matrix. When three input states have appreciable weight,
+we show that with high probability the minor left by deleting a fixed
+vertex allows singularity to be forced on just two incident edges.\par\endgroup
+
+\section{The threshold}
+Write $d=k-1$, $m_t=\binom t2$ and $n_*=(k/e)2^{(k-1)/2}$.
+Independently at each vertex $i\in[n]$ draw a uniform label
+\[
+ z_i=(a_i,b_i)\in\cP=\{(a,b)\in(\F^d)^2:a^\top b=1\}.
+\]
+Fix a tournament $T$ on $[n]$ and a function $w:\F^2\to[0,1]$.
+Given the labels, colour the edges independently. On $i\to j$ the
+probability of red is $w(a_i^\top b_j,a_j^\top b_i)$ and the remaining
+probability gives blue. Let $H$ denote the existence of a monochromatic
+$K_k$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $0<\eps<1$, as $k\to\infty$,
+\[
+ \inf_{T,w}\PP(H)\longrightarrow
+ \begin{cases}
+  1 & \text{if } n\ge(1+\eps)n_*,\\
+  0 & \text{if } n\le(1-\eps)n_*.
+ \end{cases}
+\]
+The transitive tournament with $w(x,y)=1-x$ attains the second limit.
+\end{theorem}
+
+The choices may vary with $n,k$ and are made before sampling. Above
+the threshold the supremum of the failure probabilities tends to zero.
+Individual rules can succeed earlier, as a constant rule does at $n=k$.
+
+The ordered model and the lower side are due to Domagoj Brada\v{c}
+\cite[\S3, Lemma~3.1 and proof of Theorem~1.5]{B}. We give the
+rank count below to fix the normalization. For each nonzero $a$ the
+functional $b\mapsto a^\top b$ takes each value $2^{d-1}$ times.
+Thus
+\[
+ V=|\cP|=(2^d-1)2^{d-1}.
+\]
+The count $(2^d-1)(2^{d-1}-1)$ displayed in that lemma counts
+orthogonal pairs with both vectors nonzero, since only the zero fibre
+loses $b=0$.
+
+\para{Proof outline}
+To prove the first limit we give each proposed clique a weight of mean one.
+The weight comes from a law on successful samples whose restrictions
+to $\ell$ vertices cost little more than $2^{m_\ell}$ in likelihood.
+The dimension forces a singular pairing matrix on $k$
+vertices. We arrange singularity while retaining sufficiently many
+independent rows and columns to control every restriction.
+
+\newpage
+\section{The ordered example}
+Direct edges from earlier to later and use blue on first bit one.
+On any $k$ positions the matrix $M=(a_i^\top b_j)$ has rank at most
+$d$. A red clique would make it lower triangular with unit diagonal,
+which is impossible.
+
+For blue, expose the positions in order. At step $h$ we need
+$a_i^\top b_h=1$ for $i\le h$. If the rank of the $a_i$ increases
+to $r$, there are at most $2^d$ choices for $a_h$ and $2^{d-r}$
+for $b_h$, by the $r$ independent equations. If it stays at $r$,
+there are at most $2^r$ choices for $a_h$ and again at most $2^{d-r}$
+for $b_h$. Choosing the increases gives, for final rank $t=k-j$,
+at most
+\[
+ \binom kt 2^{dk+dt-t(t+1)/2}
+\]
+sequences. Dividing by $V^k$ gives
+$(1-2^{-d})^{-k}\binom kj 2^{-m_k+(3j-j^2)/2}$.
+Throughout, $\log$ has base two. Since $\binom kj\le k^j$, completing
+the square in $j$ bounds the sum by $2^{-m_k+O(\log^2 k)}$.
+For $n\le(1-\eps)n_*$ we have
+$\binom nk2^{-m_k}\le(en/k)^k2^{-m_k}\le(1-\eps)^k$.
+The expected number of blue cliques therefore tends to zero.
+
+\section{A criterion for the upper bound}\label{sec:crit}
+Take only the first $n=\lceil(1+\eps)n_*\rceil$ vertices, restricting
+the given tournament. Put
+\[
+ L=\lceil20\log k\rceil,\qquad s=10L,\qquad B=\lceil10s\log k\rceil.
+\]
+For any vertex set $K$ let $P_K$ be the law of its labels and internal
+colours. For $|K|=k$ we seek a law $Q_K\ll P_K$ supported on a
+monochromatic clique. For $I\subseteq K$ let $R_{K,I}$ be the ratio
+of the marginal probabilities under $Q_K$ and $P_K$ on $I$, set to
+zero off the support of $P_I$.
+
+\begin{lemma}\label{lem:overlap}
+It suffices that, uniformly for $|I|=\ell\ge1$,
+\begin{equation}\label{eq:bound}
+ \sup R_{K,I}\le
+ 2^{m_\ell+O(\log^5 k)+2L(k-\ell)\ind_{\{\ell>s\}}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Average $R_{K,K}$ over all $K$ on the sampled graph to obtain $X$ of
+mean one. For two sets meeting in $I$, the remaining observations are
+conditionally independent given the shared labels and internal colours.
+The conditional means are the marginal ratios, so the expected product
+is $\E_{Q_K}R_{K',I}\le\sup R_{K',I}$, and equals one for disjoint sets.
+
+For two independent uniform $k$-sets, the chance of overlap $\ell$
+is at most $\binom k\ell(k/n)^\ell\le(k^2/n)^\ell$ by a union bound.
+For $1\le\ell\le k/2$, multiplying by \eqref{eq:bound} gives log at most
+\[
+ -\ell(k-\ell)/2+O(\ell\log k+\log^5 k)+\ell(k-\ell)/5,
+\]
+since $2L\le\ell/5$ when the correction occurs. These terms sum to
+$o(1)$ after exponentiation. For $\ell=k-j\ge k/2$ use instead
+\[
+ \frac{\binom kj\binom{n-k}j}{\binom nk}\le\frac{(kn)^j}{\binom nk},
+ \qquad \frac{2^{m_k}}{\binom nk}=O(\sqrt{k})(1+\eps)^{-k},
+\]
+by Stirling and $k^2/n=o(1)$. Since
+$m_{k-j}-m_k+j(k-1)/2=-j(k-j)/2$, the contribution is at most
+\[
+ O(\sqrt{k})(1+\eps)^{-k}
+ 2^{-j(k-j)/2+O(j\log k+\log^5 k)}.
+\]
+This sums to $o(1)$ including $j=0$. Thus $\Var X=o(1)$ and with
+probability tending to one $X>0$, which implies $H$.
+\end{proof}
+
+\newpage
+\section{From matrices to clique labels}\label{sec:mat}
+Interchange colours if needed, replacing $w$ by $1-w$, so that
+$p=\frac14\sum_{x,y}w(x,y)\ge1/2$. Define $\nu$ and order its masses by
+\[
+ \nu(x,y)=\frac{w(x,y)}{4p},\qquad
+ \nu_1\ge\nu_2\ge\rho=\nu_3\ge\nu_4.
+\]
+Break ties arbitrarily. Every atom is at most $1/(4p)\le1/2$.
+Consider a binary matrix $M$ on $K$ with unit diagonal and independent
+pairs of opposite entries.
+
+Call $M$ good if its nullity is between $1$ and $L$ and no nonempty
+sum of at most $s$ rows or at most $s$ columns vanishes. Suppose
+\begin{equation}\label{eq:cost}
+                   \PP(M\text{ good})\ge 2^{-O(\log^5 k)}.
+\end{equation}
+Condition on goodness and factor $M=CD^\top$ with $C,D$ of full
+column rank $r=\rk M\le d$, using a basis of the column space and
+the coordinates of all columns. Pad the rows of both factors by
+zeros to length $d$, regarding them as vectors $a_i,b_i$. Then
+$a_i^\top b_j=M_{ij}$. The $a_i$ have precisely the relations of the
+rows of $M$ since $D$ has independent columns, and likewise the $b_i$
+have the relations of the columns. Apply a uniform $g\in GL(d,2)$
+to all $a_i$ and $g^{-\top}$ to all $b_i$. This preserves all pairings.
+
+\para{The cost of prescribed labels}
+Fix $\ell$ labels with respective span dimensions $\ell-u,\ell-v$
+for their two components. On the support we have $u,v\le L$ and
+$u=v=0$ for $\ell\le s$. Given a compatible matrix, the maps producing
+the prescription form a coset of a stabilizer. A stabilizing $g$
+has $g-I$ zero on the first span and its image orthogonal to the
+second, since $g^{-\top}b=b$ is equivalent to $g^\top b=b$.
+There are at most $2^{(d-\ell+u)(d-\ell+v)}$ such linear differences.
+Counting independent columns gives
+$|GL(d,2)|=2^{d^2}\prod_{h=1}^d(1-2^{-h})\gg2^{d^2}$.
+Relative to the original label probability $V^{-\ell}$ the cost is
+therefore at most
+\begin{equation}\label{eq:orbit}
+ O(1)2^{(2d-1)\ell-d^2+(d-\ell+u)(d-\ell+v)}
+ =O(1)2^{2m_\ell+(d-\ell)(u+v)+uv}.
+\end{equation}
+The last two terms in the exponent are bounded above by
+$2L(k-\ell)\ind_{\{\ell>s\}}+L^2$, even for $\ell=k$.
+
+\para{Three or more substantial states}
+If $\rho\ge k^{-2}$, sample $(M_{ij},M_{ji})$ from $\nu$ in the
+order $i\to j$ of $T$ and prescribe all colours red. Given the
+$\ell$ labels, write $A$ for the product of their internal red
+probabilities. The probability of the required internal entries
+before conditioning is exactly $(4p)^{-m_\ell}A$. Thus $A=0$ gives
+no mass. For $A>0$ multiply \eqref{eq:orbit} by this probability and
+by $1/\PP(M\text{ good})$, then divide by $A$ for the
+actual colours. The factor $2^{2m_\ell}$ becomes
+$p^{-m_\ell}\le2^{m_\ell}$, proving \eqref{eq:bound}.
+This cancellation uses the conditional independence of the colours.
+
+\para{Two dominant states}
+If $\rho<k^{-2}$, let $D_0$ consist of the two heaviest states.
+Both masses are at least $1/2-2k^{-2}$ since the other two sum to
+at most $2k^{-2}$. On $D_0$ we have $w\ge1-4k^{-2}$, and outside
+it $w\le4k^{-2}$. Thus we may use the deterministic rule red on
+$D_0$ and blue elsewhere to construct labels, and prescribe its
+clique colour. On any $\ell$ sites this increases the label likelihood
+bound by at most $(1-4k^{-2})^{-m_\ell}=O(1)$ when colours are included.
+
+If the states in $D_0$ agree in one coordinate, target the colour for
+value one there. Fix that entry to one on each edge and draw the
+opposite entries independently fair. The required internal entries
+have probability at most $2^{-m_\ell}$, so \eqref{eq:orbit} and
+\eqref{eq:cost} give \eqref{eq:bound}. Otherwise $D_0$ is a parity
+class. We target even parity in Section~\ref{sec:polar}.
+
+\section{Rank and short relations}\label{sec:rank}
+We prove estimates common to the two matrix laws. First we need a
+bound that permits dependence between opposite entries.
+
+\begin{lemma}\label{lem:kernel}
+Let $F$ be an $r$ by $r$ binary matrix with fixed diagonal and
+independent unordered pairs of entries, each pair having maximum atom
+at most $1/2$. Then $\E|\ker F|\le2(r+1)$.
+\end{lemma}
+\begin{proof}
+Each pair law is a mixture of uniform laws on two distinct states.
+Indeed, double the four masses to obtain a point of $[0,1]^4$ with
+sum two. If some coordinate is fractional, so is another. Perturb
+these two in opposite directions until one hits a boundary, expressing
+the point as a convex combination of the two endpoints. Iteration
+gives zero-one vectors with two ones.
+
+Choose the mixture components independently and condition on them.
+Each pair now has one fair bit which varies one entry or both.
+Direct an arc from row to column at one varying entry of each pair.
+For $S\subseteq[r]$, let $J$ be the vertices with an arc into $S$.
+In $F\ind_S=0$ the rows in $J\setminus S$ each use a separate fair
+bit on the cut, giving a factor $2^{-|J\setminus S|}$.
+The equations in $S$ involve only internal pairs. For each pair
+$i,j\in S$ the coefficient column of its bit is $e_i$, $e_j$ or
+$e_i+e_j$ in these equations. The left kernel of the coefficient
+matrix has dimension at most one. Indeed if coordinate $i$ is ever
+nonzero there, the column for $i,j$ cannot be $e_i$, so on this
+kernel every other coordinate is either zero or equal to coordinate
+$i$. Hence
+\[
+ \PP(F\ind_S=0)\le 2^{1-|S\cup J|}.
+\]
+This holds also for $S=\varnothing$. Summing the bound and multiplying
+by $2^{r-1}$ counts disjoint pairs $S,Z$ with $Z$ outside $S\cup J$,
+that is, all arcs across this cut go from $S$ to $Z$. For each fixed
+union the admissible first parts are nested, since incomparable
+parts force opposite directions between vertices in their two
+differences. There are at most $r+1$ choices per union. Dividing
+$(r+1)2^r$ by $2^{r-1}$ proves the claim.
+\end{proof}
+
+\para{Choosing directions}
+In the deterministic projection case direct an arc at every free entry.
+For $\rho\ge k^{-2}$ choose a coordinate distinguishing the two most
+probable states of $\nu$. Since $\nu_1\le1/2$ we have $\nu_2\ge1/6$.
+In this coordinate both bit values therefore have probability at least
+$1/6$. On each pair direct an arc from row to column at the chosen
+entry. Thus when the two states agree on the first bit, these arcs
+\emph{reverse} $T$. In both cases the selected entries have maximum
+atom at most $5/6$ and the arcs form a tournament $D$.
+
+Let $W$ consist of vertices of indegree or outdegree below $B$ in
+$D$, and $U=K\setminus W$. If $h$ vertices have small outdegree
+then $\binom h2<hB$ for $h>0$ by counting their internal arcs,
+and similarly for indegree. Hence $|W|\le4B$. Since $B=O(\log^2 k)$,
+$|U|=k-O(\log^2 k)$, so $U$ is nonempty for all sufficiently large $k$.
+
+\begin{lemma}\label{lem:bad}
+Conditional only on fixing the principal square $M[W,W]$ to any
+attainable invertible value, the probability of nullity above $L$
+or a nonempty vanishing sum of at most $s$ rows or columns is
+$o(k^{-6})$.
+\end{lemma}
+\begin{proof}
+For nullity, reveal also the two rectangles between $U$ and $W$.
+Eliminating the invertible square leaves on $U$ the Schur complement
+\[
+ M[U,U]-M[U,W]M[W,W]^{-1}M[W,U]
+\]
+with the same nullity. This is an independent-pair matrix translated
+by a fixed matrix, so the pair atom bound remains valid.
+Lemma~\ref{lem:kernel} and Markov's inequality bound the probability
+by $2(k+1)2^{-L}=o(k^{-6})$.
+
+For short sums condition on the square alone. A relation supported
+in $W$ is impossible. For a proposed row support $S$ meeting $U$,
+$|S|\le s$, choose $i\in S\cap U$. At least $B-s$ arcs go from $i$
+to columns outside $S$. In each such column the sum includes the
+chosen entry independently of the other summands, and distinct
+outside columns use disjoint sets of unordered pairs. Thus its
+probability of vanishing in all these columns is at most
+$(5/6)^{B-s}$. Use incoming arcs for column sums. The union bound
+$2s k^s(5/6)^{B-s}=o(k^{-6})$ follows from $B\ge10s\log k$.
+\end{proof}
+
+\section{Forcing singularity}\label{sec:sing}
+We finish \eqref{eq:cost} for both matrix laws. An empty exceptional
+square is understood to be invertible.
+
+\subsection{Three states and a fixed vertex}
+Suppose $\rho\ge k^{-2}$. The heaviest three states contain $00$ or
+both $01$ and $10$. In the first case use $00$ everywhere inside
+$W$ to get the identity. In the second use $01$ and $10$ to get
+a unit triangular square in a fixed ordering of $W$, swapping the
+states where necessary. Fixing this square has probability at least
+$\rho^{m_{|W|}}\ge 2^{-O(\log^5 k)}$.
+
+Choose $i\in U$ before revealing any further pairs. Write it last and
+expose the complementary principal minor $A$, so that
+\[
+ M=\begin{pmatrix}A&v\\ u^\top&1\end{pmatrix},\qquad
+ \det M=\det A+u^\top(\adj A)v.
+\]
+Here and below determinants are over $\F$. The conditional probability
+that $A=I$ is at most $(5/6)^{m_{|U|-1}}$ by the selected entries
+inside $U\setminus\{i\}$.
+
+If $\adj A=0$ then $A$ is singular and every border works. Otherwise,
+for $A\ne I$ the adjugate has an off-diagonal one. Indeed, for
+invertible $A$ a diagonal inverse over $\F$ would be the identity.
+For singular $A$ any nonzero diagonal entry of a diagonal adjugate
+would force the corresponding column of $A$ to vanish by
+$A\adj A=0$, contradicting the unit diagonal.
+
+Take $a\ne b$ with $(\adj A)_{ab}=1$, chosen using $A$ alone.
+Reveal the border except for $(u_a,v_a)$ and $(u_b,v_b)$.
+On each of these edges the three heaviest states in border order
+are a three-element subset of $\F^2$, possibly transposed, with
+individual masses at least $\rho$. Every such subset contains
+two states differing only in the first bit and two differing only
+in the second. Use the first variation on edge $ia$ and the second
+on $ib$. This fixes $v_a,u_b$ while varying $u_a,v_b$ separately,
+regardless of either edge direction. The sum in $\F$ of the four
+determinants is the coefficient of $u_av_b$, namely one. Some choice
+therefore gives determinant zero. Independence gives it probability
+at least $\rho^2$.
+
+Conditional on the square alone the singularity probability is
+thus at least $(1-o(1))k^{-4}$. Subtracting the exceptional probability
+in Lemma~\ref{lem:bad} and restoring the cost of the square proves
+\eqref{eq:cost}.
+
+\newpage
+\subsection{One fixed entry per pair}
+One entry per pair is fixed to one. Its opposite is independently fair.
+
+\para{Adding a vertex}
+For a principal square $A$ already invertible write $R=A^{-1}$ and
+border it as above. Write $X$ for the indices where $u$ is free
+and $Y$ for their complement, where $v$ is free.
+For nonempty $A$ the polynomial $u^\top Rv$ in the free bits is
+nonconstant. If $R[X,Y]\ne0$ it has a mixed term. Otherwise both
+diagonal blocks of $R$ are invertible by block triangularity. The
+linear coefficients on $u_X$ and $v_Y$ are respectively
+$R[X,X]v_X$ and $R[Y,Y]^\top u_Y$. The fixed vectors $v_X,u_Y$
+are all ones, so at least one coefficient is nonzero.
+This multilinear polynomial takes both values. In fact from any
+input it can be changed by flipping at most two bits. Translate
+the input to zero, subtract the constant term and turn on just
+the variables in a nonzero monomial of minimum degree.
+
+Starting from a single diagonal one, choose the value zero at each
+addition to obtain an invertible square on $W$, since the bordered
+determinant is $1+u^\top Rv$. Fix such a square at probability
+$2^{-m_{|W|}}$.
+
+\para{Changing at most three entries}
+We claim that every invertible completion $M$ can be made singular by
+flipping at most three free bits outside the fixed square. Write
+$N=M^{-1}$. If no single such flip works, the cofactor identity gives
+$N_{ba}=0$ at each mutable free position $(a,b)$. In particular the
+off-diagonal support of $N[U,U]$ lies in $D[U]$. If $N_{ii}=1$ for
+some $i\in U$, deleting $i$ gives an invertible principal minor by
+the cofactor formula. Adding $i$ back, the preceding polynomial can
+be changed from zero to one by at most two flips, as required.
+
+It remains that every diagonal entry of $N[U,U]$ is zero. This block
+is invertible, being the inverse of the Schur complement of $M[W,W]$
+by block elimination. A nonzero permutation term of its determinant
+therefore yields a cycle on a set $C\subseteq U$ with cyclic successor
+$\sigma$ satisfying $N_{x,\sigma(x)}=1$. These are tournament arcs,
+so $h=|C|\ge3$.
+
+On $C$ draw an arc $x\to y$ when $(\sigma(x),y)$ is free.
+There are no loops since $(x,\sigma(x))$ is free. Permuting the rows
+preserves the count $\binom h2$ of arcs. The arcs $x\to\sigma^2(x)$
+contain a directed cycle since $\sigma^2$ is a fixed-point-free permutation of $C$.
+There is a cycle of length at most three,
+since in the absence of two-cycles the count forces a tournament,
+and a chord between the first and third vertices of a longer shortest
+cycle would shorten it in either orientation.
+
+To convert this cycle to flips, form a directed graph on the free
+positions inside $U$. Put an arc from $(a,b)$ to $(c,f)$ when
+$N_{bc}=1$. Consecutive arcs $x\to y$, $y\to z$ of the cycle just
+found yield adjacent positions $(\sigma(x),y)$, $(\sigma(y),z)$
+since $N_{y,\sigma(y)}=1$. These positions give a cycle of length
+at most three. Take a shortest cycle in the position graph. On its
+vertices the adjacency matrix is a cyclic permutation matrix $P$,
+as any extra arc would give a shorter cycle. Write $E,F$ for the
+matrices whose successive columns are the unit vectors at the row
+and column indices of these positions. Then $F^\top NE=P$, and
+flipping the positions gives
+\[
+ \det(M+EF^\top)=\det M\det(I+F^\top NE)=0.
+\]
+The identity follows by eliminating either diagonal block of
+$\left(\begin{smallmatrix}M&E\\ F^\top&I\end{smallmatrix}\right)$,
+and $I+P$ kills the all-ones vector. This proves the claim.
+
+The remaining free bits are uniform. Hamming balls of radius three
+about singular completions cover their cube, so conditional
+singularity probability is at least
+$\bigl(\sum_{j=0}^3\binom{m_k}j\bigr)^{-1}=\Omega(k^{-6})$.
+Lemma~\ref{lem:bad} and the probability of the fixed square give
+\eqref{eq:cost} also in this case.
+
+\newpage
+\section{The symplectic case}\label{sec:polar}
+It remains to construct a clique of even parity for the deterministic
+comparison of Section~\ref{sec:mat}. On $\F^{2d}$ put
+\[
+ q(a,b)=a^\top b,\qquad
+ [z,z']=q(z+z')+q(z)+q(z')=a^\top b'+a'^\top b.
+\]
+This alternating form is nondegenerate, as testing each coordinate
+vector shows. Even parity says exactly that the bracket vanishes.
+A uniform vector has $q=1$ with probability $(1-2^{-d})/2$ by our
+count of $V$.
+
+Let $G$ be the event that the $k$ labels have pairwise zero brackets,
+span dimension $d$, and no nonempty vanishing sum of at most $s$
+labels. We take the original label law conditioned on $G$.
+
+\para{The size of the event}
+Suppose $t$ independent mutually orthogonal labels with $1\le t\le d$
+span $S$. Then $S\subseteq S^\perp$ and $\dim S^\perp=2d-t$.
+Addition of a previous label exchanges the two values of $q$ on both
+spaces, by the polar identity. Exactly half of each space has $q=1$.
+Consequently the next uniform label lies in $S^\perp$ with probability
+\[
+ c_t=\frac{2^{-t}}{1-2^{-d}},
+ \qquad
+ \PP(z_{\rm new}\in S\mid z_{\rm new}\in S^\perp)
+       =2^{-2(d-t)}.
+\]
+Use $c_0=1$. Require the first $d$ labels to be independent and
+mutually orthogonal. At $t=d$ we have $S^\perp=S$. Conditional on the
+last label lying there, it is uniform among $2^{d-1}$ possibilities.
+At most $\sum_{h=0}^{s}\binom dh\le(s+1)d^s=o(2^{d-1})$ are sums
+of at most $s$ basis labels, which we exclude. We obtain
+\[
+ \PP(G)\ge(1-o(1))\prod_{t=0}^{d}c_t
+                 \prod_{j=1}^{d-1}(1-2^{-2j})\gg2^{-m_k},
+\]
+since the latter product has a positive limit.
+
+\para{Arbitrary shared sites}
+Fix $\ell$ labels extendible to $G$. Their rank is either $\ell$ or
+$\ell-1$, as the entire list has a one-dimensional relation space.
+In the first case they extend to a basis drawn from the list. There
+are at most $k$ choices for the one omitted position. For each choice
+expose the additional basis labels first, then the omitted label.
+Requiring orthogonality at every step and independence through the
+basis gives conditional probability at most
+\[
+ \prod_{t=\ell}^{d}c_t=O(2^{-m_k+m_\ell})
+\]
+for that choice, since $(1-2^{-d})^{-k}=O(1)$.
+In the second case $\ell>s$. Choose a basis of the given labels.
+All $k-\ell$ remaining labels must extend this basis to dimension $d$,
+so the corresponding upper bound is
+\[
+ \prod_{t=\ell-1}^{d-1}c_t
+ =O(2^{-m_d+m_{\ell-1}})
+ =O(2^{-m_k+m_\ell+k-\ell}).
+\]
+Empty products are one. Dividing these conditional bounds, including
+the factor $k$ in the first case, by $\PP(G)$ gives the marginal
+label likelihood. Prescribing the even-parity colour costs only the
+bounded factor already proved in Section~\ref{sec:mat}. This verifies
+\eqref{eq:bound} in the last case.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+For every $K$ the construction uses only the restriction of $T$ to
+$K$ and the common rule. When $\rho\ge k^{-2}$ the fixed border
+gives \eqref{eq:cost}. When $\rho<k^{-2}$, we use either the
+three-flip argument for the coordinate on which the dominant states
+agree or the symplectic construction above. All constants in
+\eqref{eq:bound} are independent of $T$ and $w$. Lemma~\ref{lem:overlap}
+therefore gives the first limit, and Section~2 gives the second.
+\end{proof}
+
+\section*{Provenance and verification}
+The mathematics and text of this preprint were generated with AI. OpenAI Codex prepared it
+from private algebraic notes, an audit and an AI referee report.
+The report supplied the fixed-vertex argument in
+Section~\ref{sec:sing}. The ordered construction and lower bound
+are credited above to Brada\v{c}. Local Lean checks cover the nesting
+of cuts and algebraic identities for the change of measure, the
+stabilizer exponent and large overlaps. Finite computations tested the
+adjugate argument for binary matrices with unit diagonal through
+order four. The theorem has not been formally
+verified. There has been no human review or peer review, and no
+priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{B} Domagoj Brada\v{c}, \emph{Off-diagonal Ramsey numbers},
+\href{https://arxiv.org/abs/2605.28793v3}{arXiv:2605.28793v3},
+\S3, Lemma~3.1 and proof of Theorem~1.5.
+\end{thebibliography}
+\endgroup
+\end{document}

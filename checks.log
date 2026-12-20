@@ -1,0 +1,8 @@
+'BinaryAudit.cuts_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryAudit.cancel_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryAudit.orbit_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryAudit.near_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+All four three-state supports admit both coordinate variations
+Minor order 2: 3 nonidentity unit-diagonal matrices, 12 mixed differences verified
+Minor order 3: 63 nonidentity unit-diagonal matrices, 992 mixed differences verified
+Minor order 4: 4095 nonidentity unit-diagonal matrices, 249152 mixed differences verified
